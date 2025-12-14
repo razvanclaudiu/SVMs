@@ -30,9 +30,7 @@ $$\min_{w,b} \underbrace{\frac{1}{2}||w||^2}_{\text{regularizer}} + \underbrace{
 
 The term $\frac{1}{2}||w||^2$ ensures geometric stability by pushing for a wider margin. The hyperparameter **$C$** controls the sensitivity to error. A Large $C$ imposes a high penalty for non-zero slack, forcing the model to classify training points correctly at the expense of margin width. A Small $C$ prioritizes the regularizer (wider margin), accepting more misclassifications to improve generalization.
 
-## Derivation of the Update Rule of Gradient Descent
-
-![Derivation of the Update Rule of Gradient Descent](images/derivative.png)
+## Update Rule of Gradient Descent
 
 The update rule is different for correctly classified and misclassified points because the hinge loss itself is different in those two regions. The hinge loss is defined as $\max(0, 1 - y_i(w^\top x_i + b))$, which means a point only contributes to the loss, and therefore to the gradient, when it is misclassified or too close to the decision boundary, meaning ($y_i(w^\top x_i + b) < 1$). If a point has a margin of at least 1, the hinge loss becomes zero, so the gradient from that point is also zero. In other words, correctly classified points outside the margin don’t affect model anymore because they already satisfy the SVM objective of having a large enough margin.
 
